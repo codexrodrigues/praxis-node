@@ -5,11 +5,11 @@ Escopo
 - Regras daqui têm precedência sobre o AGENTS.md da raiz para arquivos dentro de `node/`.
 
 Stack e Layout
-- Workspace pnpm (v10): `node/pnpm-workspace.yaml` → `packages/*` (libs) e `examples/praxis-node-seed-app` (app de exemplo).
+- Workspace pnpm (v10): `pnpm-workspace.yaml` → `packages/*` (libs) e `examples/praxis-node-seed-app` (app de exemplo).
 - Módulos internos (publicáveis):
-  - `@praxis/crud` → `node/packages/praxis-crud`
-  - `@praxis/drizzle-adapter` → `node/packages/praxis-drizzle-adapter`
-  - `@praxis/nest-preset` → `node/packages/praxis-nest-preset`
+  - `@praxis/crud` → `packages/praxis-crud`
+  - `@praxis/drizzle-adapter` → `packages/praxis-drizzle-adapter`
+  - `@praxis/nest-preset` → `packages/praxis-nest-preset`
 - Exemplo NestJS + Drizzle: `examples/praxis-node-seed-app`
 - Wrapper Vercel (Function única JS): `api/index.js` (entrada), `vercel.json` (rotas)
 
@@ -19,7 +19,7 @@ Node/TS – Convenções
 - Pacotes internos usam `main: dist/index.js` e `types: dist/index.d.ts`. Scripts de build: `tsc -p tsconfig.json`.
 - Em `examples/*`, referencie libs internas via `"workspace:*"` (não use `file:../../`).
  - Arquivos de ambiente: `.env` não deve ser commitado. Use `.env.example` e copie localmente.
-   - O `.gitignore` ignora `node/**/.env` e `node/**/.env.local`.
+   - O `.gitignore` ignora `**/.env` e `**/.env.local`.
 
 Build & Scripts
 - Instalação (CI/dev): `pnpm -r install --no-frozen-lockfile --prod=false`
@@ -49,13 +49,13 @@ Validação via curl (script)
 - Saída: respostas brutas em `.artifacts/node-validate-*/` (override com `-o <pasta>`), e trechos-chave no stdout.
  - Auth opcional: exporte `AUTH_TOKEN` para enviar `Authorization: Bearer <token>` nas requisições.
 
-Scripts úteis (workspace `node/`)
+Scripts úteis (workspace)
 - `pnpm run build:libs` — compila `@praxis/*` em `packages/*`.
 - `pnpm run build:vercel` — compila libs e depois o exemplo seed app.
 - `pnpm run validate:smoky` — roda `scripts/validate-api.sh` contra `praxis-smoky` e salva em `.artifacts/`.
 
 Vercel — Trilha S (recomendada)
-- Root Directory: `node`
+- Root Directory: raiz do repositório
 - Install Command: `pnpm -r install --no-frozen-lockfile --prod=false`
 - Build Command: `pnpm run build:vercel`
 - Output Directory: vazio (há `public/.gitkeep`)
@@ -117,11 +117,11 @@ Arquivos úteis
   - Paridade Node vs Spring: `docs/issues/align-node-vs-spring-parity-plan.md`
 
 Estilo e PRs
-- Mudanças devem ser mínimas e focadas. Não altere configs fora de `node/` sem motivo.
+- Mudanças devem ser mínimas e focadas. Não altere configs fora deste repositório sem motivo.
 - Siga o padrão existente de nomes (camelCase em DTOs en-US; pt-BR apenas para rotas/DTOs de paridade quando solicitado).
 - Evite dependências dev only no runtime da Function. Se a Function precisar, adicione no `package.json` (root do workspace).
 - Sempre rode `pnpm -r install --no-frozen-lockfile --prod=false` e `pnpm run build:vercel` antes de propor mudanças de deploy.
 
 Contato
-- Se novas rotas serverless forem adicionadas, mantenha-as em JS sob `node/api/` ou garanta que o bundler não compile TS do app.
+- Se novas rotas serverless forem adicionadas, mantenha-as em JS sob `api/` ou garanta que o bundler não compile TS do app.
 - Dúvidas sobre paridade de contrato? Comece pelo plano em `docs/issues/align-node-vs-spring-parity-plan.md`.
