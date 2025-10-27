@@ -1,0 +1,3 @@
+packages:
+  - packages/*
+  - examples/praxis-node-seed-app

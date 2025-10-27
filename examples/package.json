@@ -1,0 +1,11 @@
+{
+  "name": "praxis-node-workspace",
+  "private": true,
+  "packageManager": "pnpm@10",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "postinstall": "pnpm -r --filter @praxis/* run build"
+  }
+}

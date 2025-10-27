@@ -1,0 +1,18 @@
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+*.log
+.DS_Store
+
+# IDEs
+/.idea/
+*.iml
+
+# Artifacts
+.artifacts/*
+!.artifacts/.gitkeep
+
+# Env files
+**/.env
+**/.env.local

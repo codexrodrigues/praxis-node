@@ -1,0 +1,18 @@
+{
+  "extends": "../../packages/tsconfig.base.json",
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "rootDir": "src",
+    "outDir": "dist",
+    "baseUrl": ".",
+    "types": ["node"],
+    "paths": {
+      "@praxis/nest-preset": ["../../packages/praxis-nest-preset/dist"],
+      "@praxis/crud": ["../../packages/praxis-crud/dist"],
+      "@praxis/drizzle-adapter": ["../../packages/praxis-drizzle-adapter/dist"],
+      "@praxis/nest-starter": ["../../packages/praxis-nest-starter/dist"]
+    }
+  },
+  "include": ["src/**/*"]
+}

@@ -1,0 +1,236 @@
+### Praxis Node Seed App — Suite de validação (HTTP Client)
+### Selecione o ambiente: smoky | preview | local
+### @name setup
+GET {{BYPASS_URL}}
+
+### 1) Saúde
+### @name health
+GET {{BASE}}/health
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+### @name ready
+GET {{BASE}}/ready
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+### 2) Schemas (x-ui + validações)
+### @name schemas_filtered_employees_filter_request
+GET {{BASE}}/schemas/filtered?path=/employees/filter&operation=post&schemaType=request
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+### 3) Employees
+### @name employees_filter
+POST {{BASE}}/employees/filter?page=0&size=5
+Content-Type: application/json
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+{}
+
+### @name employees_all
+GET {{BASE}}/employees/all?sort=hiredAt,desc
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+### @name employees_by_ids
+GET {{BASE}}/employees/by-ids?ids=3,1,2
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+### @name employees_options_filter
+POST {{BASE}}/employees/options/filter?page=0&size=5
+Content-Type: application/json
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+{}
+
+### @name employees_options_by_ids
+GET {{BASE}}/employees/options/by-ids?ids=1,5
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+### @name employees_filter_cursor
+POST {{BASE}}/employees/filter/cursor?size=3
+Content-Type: application/json
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+{}
+
+### @name employees_locate
+POST {{BASE}}/employees/locate?id=10&size=5
+Content-Type: application/json
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+{}
+
+### 4) Departments
+### @name departments_filter
+POST {{BASE}}/departments/filter?page=0&size=5
+Content-Type: application/json
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+{}
+
+### @name departments_options_filter
+POST {{BASE}}/departments/options/filter?page=0&size=5
+Content-Type: application/json
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+{}
+
+### 5) Roles (cargos)
+### @name roles_options_filter
+POST {{BASE}}/roles/options/filter?page=0&size=5
+Content-Type: application/json
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+{}
+
+### 6) Dependents, Payroll, Payroll Events, Addresses
+### @name dependents_filter
+POST {{BASE}}/dependents/filter?page=0&size=5
+Content-Type: application/json
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+{}
+
+### 7) Leaves (ferias_afastamentos)
+### @name leaves_filter
+POST {{BASE}}/leaves/filter?page=0&size=5
+Content-Type: application/json
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+{}
+
+### @name leaves_options_filter
+POST {{BASE}}/leaves/options/filter?page=0&size=5
+Content-Type: application/json
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+{}
+
+### 8) Salary History (historicos_salariais)
+### @name salary_history_filter
+POST {{BASE}}/salary-history/filter?page=0&size=5
+Content-Type: application/json
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+{
+  "employeeId": 1,
+  "startDate": { "from": "2000-01-01", "to": "2099-12-31" }
+}
+
+### @name salary_history_options_filter
+POST {{BASE}}/salary-history/options/filter?page=0&size=5
+Content-Type: application/json
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+{}
+
+### 9) Role History (historicos_cargos)
+### @name role_history_filter
+POST {{BASE}}/role-history/filter?page=0&size=5
+Content-Type: application/json
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+{
+  "employeeId": 1
+}
+
+### @name role_history_options_filter
+POST {{BASE}}/role-history/options/filter?page=0&size=5
+Content-Type: application/json
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+{}
+
+### 10) Employees mutations (local preferido)
+### @name employees_update_salary
+PATCH {{BASE}}/employees/1/salary
+Content-Type: application/json
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+{
+  "salary": 95000,
+  "reason": "Ajuste anual"
+}
+
+### 11) Payroll Events mutations (preferencialmente local)
+### @name payroll_events_create
+POST {{BASE}}/payroll-events
+Content-Type: application/json
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+{
+  "description": "Bônus desempenho",
+  "type": "ADICIONAL",
+  "amount": 500,
+  "payrollId": 10
+}
+
+### @name payroll_events_update
+PATCH {{BASE}}/payroll-events/123
+Content-Type: application/json
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+{
+  "amount": 600
+}
+
+### @name payroll_events_delete
+DELETE {{BASE}}/payroll-events/123
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+### @name employees_update_role
+PATCH {{BASE}}/employees/1/role
+Content-Type: application/json
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+{
+  "roleId": 2,
+  "notes": "Promoção"
+}
+
+### @name payroll_filter
+POST {{BASE}}/payroll/filter?page=0&size=5
+Content-Type: application/json
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+{}
+
+### @name payroll_events_filter
+POST {{BASE}}/payroll-events/filter?page=0&size=5
+Content-Type: application/json
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+{}
+
+### @name addresses_filter
+POST {{BASE}}/addresses/filter?page=0&size=5
+Content-Type: application/json
+X-Tenant: {{TENANT}}
+Accept-Language: {{LANG}}
+
+{}
